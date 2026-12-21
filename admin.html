@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Painel de terrenos | Maurício Nunes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fbf8f0;color:#13291f;line-height:1.5;font-size:17px}
+header{background:#0f3d2b;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #d9bf84}
+header h1{font-size:1.1rem}header a,header button{color:#e8d49f;background:none;border:0;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;margin-left:14px}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+h2{font-size:1.3rem;margin:6px 0 14px;color:#0f3d2b}
+label{display:block;margin:16px 0 6px;font-weight:600;color:#0f3d2b}
+input,textarea{width:100%;padding:14px;border:1px solid #c9c2ac;border-radius:8px;font:inherit;background:#fff}
+.btn{display:inline-block;padding:15px 22px;border:0;border-radius:8px;background:#1f6b4a;color:#fff;font:600 1rem system-ui;cursor:pointer}
+.btn.ouro{background:#d9bf84;color:#2b2208}.btn.cinza{background:#fff;color:#0f3d2b;border:1px solid #c9c2ac}.btn:disabled{opacity:.5}
+.box{background:#fff;border:1px solid #e4ddca;border-radius:12px;padding:20px;margin-bottom:18px}
+.ajuda{font-size:.9rem;color:#55645c;margin-top:6px}
+.msg{padding:14px;border-radius:8px;margin:14px 0;font-weight:600}.ok{background:#e4f4e6;color:#1d5a2a}.erro{background:#fde8e6;color:#9a2418}.info{background:#e8f1f4;color:#0f3d2b}
+.item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eee8d8}.item:last-child{border:0}
+.th{width:70px;height:70px;background:#ebe5d3;flex:none;overflow:hidden;border-radius:6px}.th img{width:100%;height:100%;object-fit:cover}
+.inf{flex:1;min-width:0}.inf b{display:block}.inf span{font-size:.88rem;color:#55645c}
+.acoes{display:flex;gap:8px}.acoes button{padding:10px 14px;font-size:.9rem}
+.linha{display:flex;gap:12px;flex-wrap:wrap}.linha>*{flex:1;min-width:140px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{position:relative;aspect-ratio:1;border:2px dashed #c9c2ac;border-radius:8px;background:#fff;display:grid;place-items:center;font-size:1.8rem;color:#55645c;cursor:pointer;overflow:hidden}
+.slot.cheio{border-style:solid;border-color:#d9bf84}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .rm,.slot .star{position:absolute;top:3px;z-index:2;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer}
+.slot .rm{right:3px;background:rgba(0,0,0,.7);color:#fff}.slot .star{left:3px;background:#d9bf84;color:#2b2208}
+.slot .pri{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(15,61,43,.85);color:#fff;font-size:.62rem;text-align:center;padding:2px}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Painel de terrenos</h1><div><a href="index.html" target="_blank">Ver site</a><button id="sair" hidden>Sair</button></div></header>
+<main>
+<div id="msg" role="status"></div>
+<section id="config" class="box" hidden><h2>Primeiro acesso</h2><p class="ajuda">Preencha uma vez só. Os dados ficam salvos neste aparelho.</p>
+<label for="c-user">Usuário do GitHub (dono do site)</label><input id="c-user" autocapitalize="none">
+<label for="c-repo">Nome do repositório</label><input id="c-repo" autocapitalize="none">
+<label for="c-token">Chave de acesso (token)</label><input id="c-token" type="password" autocapitalize="none">
+<p class="ajuda">A chave é gerada no GitHub e só vale para este site.</p><br><button class="btn" id="c-salvar">Entrar</button></section>
+
+<section id="lista" hidden><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2>Seus terrenos</h2><button class="btn ouro" id="novo">+ Novo</button></div><div id="itens"></div></div></section>
+
+<section id="form" class="box" hidden><h2 id="ft">Novo terreno</h2>
+<label for="f-nome">Título do anúncio</label><input id="f-nome" placeholder="Ex.: Terreno de esquina">
+<label for="f-bairro">Bairro</label><input id="f-bairro" list="bairros" placeholder="Ex.: Baixa Verde"><datalist id="bairros"></datalist>
+<label for="f-loc">Cidade / ilha</label><input id="f-loc" value="Ilha de Itamaracá" list="locs"><datalist id="locs"><option value="Ilha de Itamaracá"><option value="Igarassu"></datalist>
+<div class="tres"><div><label for="f-dim">Medidas</label><input id="f-dim" placeholder="Ex.: 12 × 25 m"></div><div><label for="f-area">Área (m²)</label><input id="f-area" inputmode="decimal" placeholder="Ex.: 300"></div></div>
+<label for="f-preco">Preço (R$)</label><input id="f-preco" inputmode="decimal" placeholder="Ex.: 15.000,00"><p class="ajuda">Deixe vazio para mostrar "Sob consulta".</p>
+<label for="f-pag">Condições de pagamento</label><input id="f-pag" placeholder="Ex.: Entrada de R$ 3.000 e parcelas de R$ 500">
+<label for="f-doc">Documentação</label><input id="f-doc" placeholder="Ex.: Matrícula em cartório / documento retroativo">
+<label for="f-txt">Descrição</label><textarea id="f-txt" rows="4" placeholder="Localização, vizinhança, distância da praia..."></textarea>
+<label>Fotos (até 12, a primeira é a principal)</label><div class="slots" id="slots"></div><input id="f-arq" type="file" accept="image/*" multiple hidden>
+<p class="ajuda">Toque no + e escolha várias fotos de uma vez. Use a ★ para trocar a principal.</p><br>
+<div class="linha"><button class="btn" id="salvar">Salvar</button><button class="btn cinza" id="cancelar">Cancelar</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),N=12;
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('adm_cfg'))||{}}catch(e){}
+let lista=[],ed=null,slots=Array(N).fill(null),alvo=0;
+const slug=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'terreno';
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=n=>(n==null||n==='')?'Sob consulta':'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2});
+const num=s=>{s=String(s).trim().replace(/\./g,'').replace(',','.');return s===''?null:Number(s)};
+const aviso=(t,c='info')=>{$('msg').innerHTML=t?`<div class="msg ${c}">${t}</div>`:''};
+const ver=id=>['config','lista','form'].forEach(s=>$(s).hidden=s!==id);
+const b64e=s=>{let t='';new TextEncoder().encode(s).forEach(x=>t+=String.fromCharCode(x));return btoa(t)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function api(p,op={}){const put=op.method==='PUT';
+ const r=await fetch(`https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${p}`+(put?'':'?ref=main'),{cache:'no-store',...op,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+ if(!r.ok)throw new Error(r.status===401?'Chave de acesso inválida ou vencida. Toque em Sair e entre com uma chave nova.':r.status===403?'Sem permissão. A chave precisa permitir alterar o conteúdo do repositório.':r.status===404?'Não achei o repositório ou o arquivo terrenos.json. Confira usuário e nome do repositório.':'Erro do GitHub ('+r.status+'). Tente de novo.');
+ return r.json()}
+async function ler(){const r=await api('terrenos.json');return{d:JSON.parse(b64d(r.content)),sha:r.sha}}
+async function gravar(mut,msg){const{d,sha}=await ler();d.terrenos=d.terrenos||[];mut(d);
+ await api('terrenos.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(d,null,2)),sha,branch:'main'})});return d}
+async function foto(file,nome){const b=await createImageBitmap(file),k=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');
+ c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ const p=`fotos/terrenos/${slug(nome)}-${Date.now()}.jpg`;
+ await api(p,{method:'PUT',body:JSON.stringify({message:'Foto: '+nome,content:c.toDataURL('image/jpeg',.82).split(',')[1],branch:'main'})});return p}
+function slotsHtml(){$('slots').innerHTML=slots.map((s,i)=>`<div class="slot${s?' cheio':''}" data-s="${i}">${s?`<img src="${esc(s.prev||s.url)}" alt="" onerror="this.remove()"><button class="rm" data-r="${i}" aria-label="Remover">×</button>`:'+'}${s&&i>0?`<button class="star" data-p="${i}" aria-label="Tornar principal">★</button>`:''}${i===0&&s?'<span class="pri">Principal</span>':''}</div>`).join('')}
+function desenhar(){$('itens').innerHTML=lista.length?lista.map((p,i)=>`<div class="item"><div class="th">${p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="" onerror="this.remove()">`:''}</div><div class="inf"><b>${esc(p.nome)}</b><span>${esc(p.bairro)} · ${brl(p.preco)} · ${(p.fotos||[]).length} fotos</span></div><div class="acoes"><button class="btn cinza" data-e="${i}">Editar</button><button class="btn cinza" data-x="${i}">Excluir</button></div></div>`).join(''):'<p class="ajuda">Nenhum terreno ainda. Toque em "+ Novo".</p>';
+ $('bairros').innerHTML=[...new Set(lista.map(p=>p.bairro))].map(c=>`<option value="${esc(c)}">`).join('')}
+async function carregar(){aviso('Carregando terrenos…');try{const{d}=await ler();lista=d.terrenos||[];desenhar();ver('lista');aviso('')}catch(e){aviso(e.message,'erro');ver('config')}$('sair').hidden=false}
+function abrir(i){ed=i;const p=i===null?{}:lista[i];$('ft').textContent=i===null?'Novo terreno':'Editar terreno';
+ $('f-nome').value=p.nome||'';$('f-bairro').value=p.bairro||'';$('f-loc').value=p.loc||'Ilha de Itamaracá';$('f-dim').value=p.dim||'';$('f-area').value=p.area??'';
+ $('f-preco').value=p.preco!=null?Number(p.preco).toFixed(2).replace('.',','):'';$('f-pag').value=p.pag||'';$('f-doc').value=p.doc||'';$('f-txt').value=p.txt||'';
+ slots=Array.from({length:N},(_,k)=>(p.fotos||[])[k]?{url:p.fotos[k]}:null);slotsHtml();ver('form');aviso('');scrollTo(0,0)}
+$('c-salvar').onclick=()=>{cfg={user:$('c-user').value.trim(),repo:$('c-repo').value.trim(),token:$('c-token').value.trim()};if(!cfg.user||!cfg.repo||!cfg.token)return aviso('Preencha os três campos.','erro');localStorage.setItem('adm_cfg',JSON.stringify(cfg));carregar()};
+$('sair').onclick=()=>{localStorage.removeItem('adm_cfg');cfg={};$('sair').hidden=true;ver('config');aviso('')};
+$('novo').onclick=()=>abrir(null);$('cancelar').onclick=()=>{ver('lista');aviso('')};
+$('slots').onclick=e=>{const st=e.target.closest('[data-p]');if(st){slots.unshift(slots.splice(+st.dataset.p,1)[0]);slotsHtml();return}
+ const r=e.target.closest('[data-r]');if(r){slots[+r.dataset.r]=null;slots=[...slots.filter(Boolean),...Array(N).fill(null)].slice(0,N);slotsHtml();return}
+ const sl=e.target.closest('.slot');if(!sl)return;alvo=+sl.dataset.s;$('f-arq').click()};
+$('f-arq').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+ const livres=[...Array(N).keys()].filter(i=>!slots[i]);fs.slice(0,livres.length).forEach((f,k)=>{slots[livres[k]]={file:f,prev:URL.createObjectURL(f)}});
+ slotsHtml();aviso(fs.length>livres.length?`Só cabem ${N} fotos. Usei as primeiras ${livres.length}.`:'')};
+$('itens').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e!==undefined)return abrir(+b.dataset.e);
+ if(b.dataset.x!==undefined){const p=lista[+b.dataset.x];if(!confirm(`Excluir "${p.nome}" do site?`))return;aviso('Excluindo…');
+  try{const d=await gravar(d=>{d.terrenos=d.terrenos.filter(x=>x.id!==p.id)},'Excluir terreno: '+p.nome);lista=d.terrenos;desenhar();aviso('Terreno excluído. Some do site em 1 a 2 minutos.','ok')}catch(err){aviso(err.message,'erro')}}};
+$('salvar').onclick=async()=>{const nome=$('f-nome').value.trim(),bairro=$('f-bairro').value.trim(),pt=$('f-preco').value,pn=num(pt);
+ if(!nome||!bairro)return aviso('Preencha o título e o bairro.','erro');
+ if(Number.isNaN(pn)||Number.isNaN(num($('f-area').value)))return aviso('Preço ou área inválidos. Use só números, como 15.000,00.','erro');
+ const esc_=slots.filter(Boolean);if(!esc_.length)return aviso('Escolha pelo menos uma foto.','erro');
+ const orig=ed===null?null:lista[ed];$('salvar').disabled=true;aviso('Salvando… não feche esta tela.');
+ try{const fotos=[],novas=esc_.filter(s=>s.file).length;let n=0;
+  for(const s of esc_){if(s.file){n++;aviso(`Enviando foto ${n} de ${novas}… não feche esta tela.`);fotos.push(await foto(s.file,nome))}else fotos.push(s.url)}
+  let id=orig?orig.id:slug(nome+'-'+bairro);if(!orig){const ids=lista.map(p=>p.id);let b=id,k=2;while(ids.includes(id))id=b+'-'+k++}
+  const novo={id,nome,bairro,loc:$('f-loc').value.trim()||'Ilha de Itamaracá',dim:$('f-dim').value.trim(),area:num($('f-area').value),preco:pn,pag:$('f-pag').value.trim()||'A combinar com o vendedor.',txt:$('f-txt').value.trim(),doc:$('f-doc').value.trim()||'A combinar. Peça a documentação ao vendedor.',fotos};
+  const d=await gravar(d=>{const i=orig?d.terrenos.findIndex(x=>x.id===orig.id):-1;if(i>=0)d.terrenos[i]=novo;else d.terrenos.push(novo)},(orig?'Editar':'Novo')+' terreno: '+nome);
+  lista=d.terrenos;desenhar();ver('lista');aviso('Salvo! O terreno aparece no site em 1 a 2 minutos.','ok')}catch(err){aviso(err.message,'erro')}
+ $('salvar').disabled=false};
+if(cfg.token)carregar();else ver('config');
+</script></body></html>

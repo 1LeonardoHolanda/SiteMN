@@ -1,0 +1,7 @@
+Site do Maurício Nunes
+- index.html: o site (lê os terrenos de terrenos.json)
+- admin.html: painel para cadastrar/editar/excluir terrenos (grava no GitHub)
+- terrenos.json: dados dos 4 terrenos atuais
+- fotos/: fotos dos terrenos e do Maurício
+Suba tudo na raiz de um repositório GitHub (branch main) com GitHub Pages ligado.
+No admin, informe usuário, repositório e um token com permissão de Contents (leitura e escrita).

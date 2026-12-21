@@ -1,0 +1,88 @@
+{
+  "terrenos": [
+    {
+      "id": "baixa-verde",
+      "nome": "Terreno de esquina",
+      "bairro": "Baixa Verde",
+      "loc": "Ilha de Itamaracá",
+      "dim": "12 × 25 m",
+      "area": 300,
+      "preco": 15000,
+      "pag": "Entrada de R$ 8.000 e saldo parcelado em parcelas combinadas, como um aluguel.",
+      "txt": "Terreno de esquina, arborizado, com árvores frutíferas e vizinhança tranquila. Fica na rua do Armazém Eldorado, a cerca de 1 km da praia.",
+      "doc": "Proprietário informa ter documento retroativo há mais de 10 anos. Matrícula e registro em cartório não confirmados.",
+      "fotos": [
+        "fotos/terrenos/baixa-verde-1.jpg",
+        "fotos/terrenos/baixa-verde-2.jpg",
+        "fotos/terrenos/baixa-verde-3.jpg",
+        "fotos/terrenos/baixa-verde-4.jpg",
+        "fotos/terrenos/baixa-verde-5.jpg",
+        "fotos/terrenos/baixa-verde-6.jpg",
+        "fotos/terrenos/baixa-verde-7.jpg"
+      ]
+    },
+    {
+      "id": "rio-ambar-mar",
+      "nome": "Terreno com vista para o mar",
+      "bairro": "Rio Âmbar",
+      "loc": "Ilha de Itamaracá",
+      "dim": "8,5 × 20 m",
+      "area": 170,
+      "preco": 13000,
+      "pag": "A combinar com o vendedor.",
+      "txt": "Vista para o mar, área arborizada, rua habitada, iluminada à noite e vizinhança tranquila. Cerca de 1 km da praia (5 min a pé). Há outros terrenos nos fundos, voltados para a rua de trás.",
+      "doc": "A combinar. Peça a documentação ao vendedor.",
+      "fotos": [
+        "fotos/terrenos/rio-ambar-mar-1.jpg",
+        "fotos/terrenos/rio-ambar-mar-2.jpg",
+        "fotos/terrenos/rio-ambar-mar-3.jpg",
+        "fotos/terrenos/rio-ambar-mar-4.jpg"
+      ]
+    },
+    {
+      "id": "rio-ambar-casa",
+      "nome": "Casa com terreno de esquina",
+      "bairro": "Rio Âmbar",
+      "loc": "Ilha de Itamaracá",
+      "dim": "10 × 20 m",
+      "area": 200,
+      "preco": 20000,
+      "pag": "A combinar com o vendedor.",
+      "txt": "Casa com terreno de esquina, área arborizada, rua habitada, iluminada à noite e vizinhança tranquila. Cerca de 1 km da praia (5 min a pé). Há outros terrenos nos fundos.",
+      "doc": "A combinar. Confirme a casa e a documentação presencialmente.",
+      "fotos": [
+        "fotos/terrenos/rio-ambar-casa-1.jpg",
+        "fotos/terrenos/rio-ambar-casa-2.jpg",
+        "fotos/terrenos/rio-ambar-casa-3.jpg",
+        "fotos/terrenos/rio-ambar-casa-4.jpg",
+        "fotos/terrenos/rio-ambar-casa-5.jpg",
+        "fotos/terrenos/rio-ambar-casa-6.jpg",
+        "fotos/terrenos/rio-ambar-casa-7.jpg",
+        "fotos/terrenos/rio-ambar-casa-8.jpg",
+        "fotos/terrenos/rio-ambar-casa-9.jpg",
+        "fotos/terrenos/rio-ambar-casa-10.jpg",
+        "fotos/terrenos/rio-ambar-casa-11.jpg",
+        "fotos/terrenos/rio-ambar-casa-12.jpg"
+      ]
+    },
+    {
+      "id": "poco-do-cobre",
+      "nome": "Terreno perto da pista",
+      "bairro": "Poço do Cobre",
+      "loc": "Ilha de Itamaracá",
+      "dim": "7,5 × 10 m",
+      "area": 75,
+      "preco": 8000,
+      "pag": "Entrada a partir de R$ 3.000 e saldo em parcelas de R$ 500.",
+      "txt": "Local habitado, a cerca de 60 metros da pista, perto de mercearia, armazém e escolas. Vizinhança tranquila.",
+      "doc": "Anúncio cita “documento retroativo”, sem especificar o tipo. Peça cópia para análise.",
+      "fotos": [
+        "fotos/terrenos/poco-do-cobre-1.jpg",
+        "fotos/terrenos/poco-do-cobre-2.jpg",
+        "fotos/terrenos/poco-do-cobre-3.jpg",
+        "fotos/terrenos/poco-do-cobre-4.jpg",
+        "fotos/terrenos/poco-do-cobre-5.jpg"
+      ]
+    }
+  ]
+}
